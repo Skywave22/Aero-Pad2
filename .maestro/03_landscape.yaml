@@ -1,10 +1,6 @@
-# AeroPad — landscape walk.
-#
-# The dock shrinks in landscape (Round 11), and the deck reserves the real
-# navigation-bar inset (Round 14). This flow proves the last row of tiles can be
-# scrolled clear of the dock at the narrowest width the app supports.
+# Check that the full dashboard and its live controls are reachable in landscape.
 appId: com.aeropad.remote
-name: 03 landscape
+name: 03 studio landscape
 ---
 - launchApp:
     clearState: true
@@ -13,27 +9,21 @@ name: 03 landscape
       visible: "Skip"
     commands:
       - tapOn: "Skip"
-
 - setOrientation: LANDSCAPE_LEFT
-
 - assertVisible: "AeroPad"
-- assertVisible: "Mouse"
-
-# Scroll to the very bottom; the Quick Tools strip must be fully reachable.
-- scrollUntilVisible:
-    element:
-      text: "QUICK TOOLS"
-    direction: DOWN
-- assertVisible: "Air Mouse"
-- assertVisible: "Health"
-
-# Open a control screen in landscape — the gamepad is the tightest layout.
 - scrollUntilVisible:
     element:
       text: "Gamepad"
-    direction: UP
+    direction: DOWN
 - tapOn: "Gamepad"
-- assertVisible: "Not connected — controls are inactive."
+- assertVisible: "Not connected"
 - back
-
+- scrollUntilVisible:
+    element:
+      text: "Air Mouse"
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Connection health"
+    direction: DOWN
 - setOrientation: PORTRAIT

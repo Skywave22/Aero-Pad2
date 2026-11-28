@@ -26,7 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import com.aeropad.remote.ui.components.StudioTopBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -80,7 +80,7 @@ fun PermissionScreen(
         containerColor = androidx.compose.ui.graphics.Color.Transparent,
         topBar = {
             if (onBack != null) {
-                TopAppBar(
+                StudioTopBar(
                     title = { Text("Permissions") },
                     navigationIcon = {
                         IconButton(onClick = onBack) {
@@ -115,8 +115,11 @@ fun PermissionScreen(
             Spacer(Modifier.height(12.dp))
             Text(
                 text = "AeroPad acts as a Bluetooth keyboard and mouse for your PC. " +
-                    "Android requires Nearby Devices permissions to connect and to make your phone visible to the PC. " +
-                    "No data leaves your devices.",
+                    if (android.os.Build.VERSION.SDK_INT >= 31) {
+                        "Allow Nearby Devices to discover and connect to a host."
+                    } else {
+                        "Android 10 and 11 require location permission for nearby Bluetooth discovery."
+                    },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
